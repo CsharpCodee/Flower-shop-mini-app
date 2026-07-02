@@ -1,0 +1,410 @@
+--
+-- PostgreSQL database dump
+--
+
+\restrict mTEv3uIUqP9T1S90F89ryIrLbqeaOHlFZLifDL5sCmiiMDnAaGm7mI4oeBm0pYm
+
+-- Dumped from database version 18.3
+-- Dumped by pg_dump version 18.3
+
+SET statement_timeout = 0;
+SET lock_timeout = 0;
+SET idle_in_transaction_session_timeout = 0;
+SET transaction_timeout = 0;
+SET client_encoding = 'UTF8';
+SET standard_conforming_strings = on;
+SELECT pg_catalog.set_config('search_path', '', false);
+SET check_function_bodies = false;
+SET xmloption = content;
+SET client_min_messages = warning;
+SET row_security = off;
+
+SET default_tablespace = '';
+
+SET default_table_access_method = heap;
+
+--
+-- Name: bouquetcomposition; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.bouquetcomposition (
+    bouquetid integer NOT NULL,
+    flowerid integer NOT NULL,
+    quantity integer NOT NULL,
+    CONSTRAINT bouquetcomposition_quantity_check CHECK ((quantity > 0))
+);
+
+
+ALTER TABLE public.bouquetcomposition OWNER TO postgres;
+
+--
+-- Name: bouquets; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.bouquets (
+    bouquetid integer NOT NULL,
+    name character varying(100) NOT NULL,
+    composition text NOT NULL,
+    price numeric(10,2) NOT NULL
+);
+
+
+ALTER TABLE public.bouquets OWNER TO postgres;
+
+--
+-- Name: bouquets_bouquetid_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+--
+
+CREATE SEQUENCE public.bouquets_bouquetid_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.bouquets_bouquetid_seq OWNER TO postgres;
+
+--
+-- Name: bouquets_bouquetid_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+--
+
+ALTER SEQUENCE public.bouquets_bouquetid_seq OWNED BY public.bouquets.bouquetid;
+
+
+--
+-- Name: clients; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.clients (
+    clientid integer NOT NULL,
+    fullname character varying(100) NOT NULL,
+    address text NOT NULL,
+    phone character varying(18) NOT NULL
+);
+
+
+ALTER TABLE public.clients OWNER TO postgres;
+
+--
+-- Name: clients_clientid_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+--
+
+CREATE SEQUENCE public.clients_clientid_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.clients_clientid_seq OWNER TO postgres;
+
+--
+-- Name: clients_clientid_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+--
+
+ALTER SEQUENCE public.clients_clientid_seq OWNED BY public.clients.clientid;
+
+
+--
+-- Name: flowers; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.flowers (
+    flowerid integer NOT NULL,
+    name character varying(50) NOT NULL,
+    variety character varying(50),
+    price numeric(10,2) NOT NULL,
+    quantity integer DEFAULT 0
+);
+
+
+ALTER TABLE public.flowers OWNER TO postgres;
+
+--
+-- Name: flowers_flowerid_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+--
+
+CREATE SEQUENCE public.flowers_flowerid_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.flowers_flowerid_seq OWNER TO postgres;
+
+--
+-- Name: flowers_flowerid_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+--
+
+ALTER SEQUENCE public.flowers_flowerid_seq OWNED BY public.flowers.flowerid;
+
+
+--
+-- Name: orders; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.orders (
+    orderid integer NOT NULL,
+    clientid integer,
+    orderdate date DEFAULT CURRENT_DATE NOT NULL,
+    bouquetid integer,
+    status character varying(20) DEFAULT 'ожидает'::character varying NOT NULL
+);
+
+
+ALTER TABLE public.orders OWNER TO postgres;
+
+--
+-- Name: orders_orderid_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+--
+
+CREATE SEQUENCE public.orders_orderid_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.orders_orderid_seq OWNER TO postgres;
+
+--
+-- Name: orders_orderid_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+--
+
+ALTER SEQUENCE public.orders_orderid_seq OWNED BY public.orders.orderid;
+
+
+--
+-- Name: bouquets bouquetid; Type: DEFAULT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.bouquets ALTER COLUMN bouquetid SET DEFAULT nextval('public.bouquets_bouquetid_seq'::regclass);
+
+
+--
+-- Name: clients clientid; Type: DEFAULT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.clients ALTER COLUMN clientid SET DEFAULT nextval('public.clients_clientid_seq'::regclass);
+
+
+--
+-- Name: flowers flowerid; Type: DEFAULT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.flowers ALTER COLUMN flowerid SET DEFAULT nextval('public.flowers_flowerid_seq'::regclass);
+
+
+--
+-- Name: orders orderid; Type: DEFAULT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.orders ALTER COLUMN orderid SET DEFAULT nextval('public.orders_orderid_seq'::regclass);
+
+
+--
+-- Data for Name: bouquetcomposition; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public.bouquetcomposition (bouquetid, flowerid, quantity) FROM stdin;
+10	2	15
+10	3	5
+\.
+
+
+--
+-- Data for Name: bouquets; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public.bouquets (bouquetid, name, composition, price) FROM stdin;
+2	Зефирка	11 роз Джумилия, 6 хризантем, 3 рускуса	4280.00
+3	Вдохновение	3 альстромерии, 4 хризантемы, 4 пионовидных кустовых роз	3300.00
+4	Бал цветов	3 эвкалипта, 1 лизиантус, 6 пионовидных кустовых роз	3330.00
+5	Романтический вечер	6 пионовидных кустовых роз, 5 хризантем	3660.00
+6	Сияние	6 пионовидных кустовых роз, 5 ирисов, 4 статицы, 4 рускуса	4420.00
+7	Весеннее настроение	5 гербер, 4 гвоздики, 3 хризантемы	2280.00
+8	Любящее сердце	2 лилии, 5 лизиантусов, 4 гипсофил	3870.00
+9	Страсть	25 роз, 6 эвкалипта	5680.00
+10	Весенняя свежесть	Тюльпаны — 15 шт., ирисы — 5 шт.	2500.00
+1	Роскошный подарок	2 гипсофилы, 4 альстромерии, 7 роз Аква, 2 лилии	2300.00
+\.
+
+
+--
+-- Data for Name: clients; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public.clients (clientid, fullname, address, phone) FROM stdin;
+1	Вероника Павловна Тихомирова	г. Владимир, ул. Студёная Гора, д. 32, кв. 8	+7 (904) 567‑89‑01
+2	Михаил Сергеевич Лебедев	г. Владимир, пр‑кт Ленина, д. 67, кв. 33	+7 (904) 345‑67‑89
+3	Роман Андреевич Орлов	г. Владимир, ул. Сперанского, д. 3, кв. 29	+7 (920) 901‑55‑62
+4	Юлия Андреевна Морозова	г. Владимир, ул. Студёная Гора, д. 41, кв. 18	+7 (960) 505‑88‑37
+5	Игорь Владимирович Белов	г. Владимир, ул. Луначарского, д. 88, кв. 16	+7 (915) 442‑88‑13
+6	Алексей Дмитриевич Волков	г. Владимир, ул. Большая Московская, д. 45, кв. 12	+7 (905) 123‑45‑67
+7	Алёна Сергеевна Новикова	г. Владимир, ул. Нижняя Дуброва, д. 22, кв. 11	+7 (995) 188‑27‑54
+\.
+
+
+--
+-- Data for Name: flowers; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public.flowers (flowerid, name, variety, price, quantity) FROM stdin;
+2	Роза	Аква	160.00	100
+3	Роза	White Naomi	160.00	100
+4	Роза	Red Naomi	160.00	100
+5	Роза	Espania	160.00	100
+6	Роза	Cool Water	160.00	100
+7	Роза	Avalanche	160.00	100
+8	Пионовидная кустовая роза	Madame Bombastic	360.00	50
+9	Пионовидная кустовая роза	Royal Jubilee	360.00	50
+10	Пионовидная кустовая роза	Red Bubble	360.00	50
+11	Тюльпан	Классический	140.00	49
+12	Альстромерия	Стандартная	220.00	109
+13	Хризантема	Кустовая	300.00	120
+14	Ирис		100.00	70
+15	Статица	Фиолетовая	200.00	90
+16	Гипсофила		230.00	120
+17	Лилия	Азиатская	650.00	17
+18	Гербера	Классическая	180.00	35
+19	Гвоздика	Обычная	120.00	85
+20	Эвкалипт		280.00	30
+21	Рускус		240.00	150
+22	Лизиантус		330.00	55
+1	Роза	Джумилия	180.00	120
+\.
+
+
+--
+-- Data for Name: orders; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public.orders (orderid, clientid, orderdate, bouquetid, status) FROM stdin;
+1	\N	2026-06-23	\N	ожидает
+2	\N	2026-06-23	\N	в работе
+3	\N	2026-06-23	\N	готов
+4	\N	2026-06-23	\N	доставлен
+6	\N	2026-06-23	\N	в работе
+7	\N	2026-06-23	\N	готов
+8	\N	2026-06-23	\N	доставлен
+9	\N	2026-06-23	\N	ожидает
+10	\N	2026-06-23	\N	в работе
+5	\N	2026-06-23	\N	отменён
+\.
+
+
+--
+-- Name: bouquets_bouquetid_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+--
+
+SELECT pg_catalog.setval('public.bouquets_bouquetid_seq', 10, true);
+
+
+--
+-- Name: clients_clientid_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+--
+
+SELECT pg_catalog.setval('public.clients_clientid_seq', 7, true);
+
+
+--
+-- Name: flowers_flowerid_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+--
+
+SELECT pg_catalog.setval('public.flowers_flowerid_seq', 22, true);
+
+
+--
+-- Name: orders_orderid_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+--
+
+SELECT pg_catalog.setval('public.orders_orderid_seq', 10, true);
+
+
+--
+-- Name: bouquetcomposition bouquetcomposition_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.bouquetcomposition
+    ADD CONSTRAINT bouquetcomposition_pkey PRIMARY KEY (bouquetid, flowerid);
+
+
+--
+-- Name: bouquets bouquets_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.bouquets
+    ADD CONSTRAINT bouquets_pkey PRIMARY KEY (bouquetid);
+
+
+--
+-- Name: clients clients_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.clients
+    ADD CONSTRAINT clients_pkey PRIMARY KEY (clientid);
+
+
+--
+-- Name: flowers flowers_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.flowers
+    ADD CONSTRAINT flowers_pkey PRIMARY KEY (flowerid);
+
+
+--
+-- Name: orders orders_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.orders
+    ADD CONSTRAINT orders_pkey PRIMARY KEY (orderid);
+
+
+--
+-- Name: bouquetcomposition bouquetcomposition_bouquetid_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.bouquetcomposition
+    ADD CONSTRAINT bouquetcomposition_bouquetid_fkey FOREIGN KEY (bouquetid) REFERENCES public.bouquets(bouquetid);
+
+
+--
+-- Name: bouquetcomposition bouquetcomposition_flowerid_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.bouquetcomposition
+    ADD CONSTRAINT bouquetcomposition_flowerid_fkey FOREIGN KEY (flowerid) REFERENCES public.flowers(flowerid);
+
+
+--
+-- Name: orders orders_bouquetid_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.orders
+    ADD CONSTRAINT orders_bouquetid_fkey FOREIGN KEY (bouquetid) REFERENCES public.bouquets(bouquetid);
+
+
+--
+-- Name: orders orders_clientid_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.orders
+    ADD CONSTRAINT orders_clientid_fkey FOREIGN KEY (clientid) REFERENCES public.clients(clientid);
+
+
+--
+-- PostgreSQL database dump complete
+--
+
+\unrestrict mTEv3uIUqP9T1S90F89ryIrLbqeaOHlFZLifDL5sCmiiMDnAaGm7mI4oeBm0pYm
+
